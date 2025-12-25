@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shreya | A Christmas Reflection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059;
+            --deep-red: #4a0e0e;
+            --text: #f4f4f4;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .snow {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        section {
+            min-height: 100vh;
+            display: none;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        #progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        .btn-gold {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 12px 30px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 30px;
+        }
+
+        .btn-gold:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .container { max-width: 700px; }
+        .quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--accent);
+            line-height: 1.6;
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: var(--accent);
+            margin: 30px auto;
+        }
+
+        #click-hint {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="snow" id="snowCanvas"></div>
+<div class="progress-nav"><div id="progress-fill"></div></div>
+
+<section id="page1" class="active" style="background: radial-gradient(circle, #2c0a0a 0%, #1a1a1a 100%);">
+    <div class="container">
+        <h1 style="font-size: 2.5rem; letter-spacing: 5px;">SHREYA</h1>
+        <div class="divider"></div>
+        <p id="phrase-display" class="serif" style="font-size: 1.2rem; height: 50px;">
+            Every Christmas is a story...
+        </p>
+        <button class="btn-gold" onclick="processClick()">Continue</button>
+        <p id="click-hint">CLICK 15 TIMES TO ENTER</p>
+    </div>
+</section>
+
+<section id="page2">
+    <div class="container">
+        <h2 class="serif">Across the Distance</h2>
+        <div class="divider"></div>
+        <p style="line-height: 2; font-weight: 300;">
+            Shreya, they say distance is merely a test of how far love can travel.
+            Today, as the world celebrates, my only celebration is you.
+            This digital space is a quiet sanctuary I built—a place where miles don't exist,
+            and it's just you and me.
+        </p>
+        <button class="btn-gold" onclick="showPage(3)">Read the Poetry</button>
+    </div>
+</section>
+
+<section id="page3">
+    <div class="container">
+        <p class="quote serif">
+            "I do not need the stars to align,<br>
+            Nor the winter moon to brightly shine.<br>
+            For in the silence of this Christmas night,<br>
+            Your love is my only source of light."
+        </p>
+        <div class="divider"></div>
+        <p style="font-size: 0.9rem; letter-spacing: 1px;">A dedication by Ashish</p>
+        <button class="btn-gold" onclick="showPage(4)">The Promises</button>
+    </div>
+</section>
+
+<section id="page4">
+    <div class="container">
+        <h2 class="serif">My Vows to You</h2>
+        <div style="text-align: left; margin-top: 40px;">
+            <p><strong>I. The Promise of Time</strong> — To always make you a priority.</p>
+            <p><strong>II. The Promise of Presence</strong> — To stand by you, even from afar.</p>
+            <p><strong>III. The Promise of Future</strong> — That distance will become a memory.</p>
+        </div>
+        <button class="btn-gold" onclick="showPage(5)">A Final Message</button>
+    </div>
+</section>
+
+<section id="page5">
+    <div class="container">
+        <h1 class="serif" style="color: var(--accent);">Merry Christmas, Shreya.</h1>
+        <div class="divider"></div>
+        <p>I am waiting for the day I don't have to send my love through a screen.</p>
+        <p style="margin-top: 50px; letter-spacing: 4px; font-size: 0.8rem;">
+            WITH ALL MY HEART — ASHISH
+        </p>
+        <div class="serif" style="font-size: 2rem; margin-top: 20px;">∞</div>
+    </div>
+</section>
+
+<script>
+let clickCount = 0;
+const totalClicks = 15;
+const phrases = [
+    "In the quiet of winter...",
+    "Thinking of you.",
+    "Distance is a shadow...",
+    "Our love is the light.",
+    "Every second counts.",
+    "I remember your smile.",
+    "I remember your warmth.",
+    "Christmas feels different this year.",
+    "Because you are in it.",
+    "Even if you are miles away.",
+    "I am building our future.",
+    "Step by step.",
+    "Heart to heart.",
+    "Almost there, Shreya.",
+    "Welcome to our world."
+];
+
+function processClick() {
+    clickCount++;
+    document.getElementById('progress-fill').style.width =
+        (clickCount / totalClicks) * 100 + "%";
+
+    if (clickCount < totalClicks) {
+        document.getElementById('phrase-display').innerText = phrases[clickCount];
+    } else {
+        showPage(2);
+    }
+}
+
+function showPage(num) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function createSnow() {
+    const container = document.getElementById('snowCanvas');
+    const flake = document.createElement('div');
+    const size = Math.random() * 3 + 1 + 'px';
+
+    flake.style.width = size;
+    flake.style.height = size;
+    flake.style.background = 'white';
+    flake.style.borderRadius = '50%';
+    flake.style.position = 'absolute';
+    flake.style.top = '-10px';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.opacity = Math.random() * 0.5 + 0.2;
+    flake.style.transition = 'transform 10s linear';
+
+    container.appendChild(flake);
+
+    setTimeout(() => {
+        flake.style.transform = `translateY(105vh) translateX(${Math.random() * 50}px)`;
+    }, 100);
+
+    setTimeout(() => flake.remove(), 10000);
+}
+
+setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
